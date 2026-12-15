@@ -58,8 +58,12 @@ jobs:
 
       - name: Build with Maven
         run: |
-          mvn versions:set -DnewVersion=${{ steps.name.outputs.BRANCH_NAME }}
-          mvn clean deploy -P nexus
+          mvn versions:set -DnewVersion=${{ steps.name.outputs.BRANCH_NAME }} -DgenerateBackupPoms=false
+          for SCALA_VERSION in 2.12 2.13; do
+            sed -i "s#<artifactId>seqslab-operator-plugin-api_[0-9.]*</artifactId>#<artifactId>seqslab-operator-plugin-api_${SCALA_VERSION}</artifactId>#" pom.xml
+            sed -i "s#<scala.binary.version>[0-9.]*</scala.binary.version>#<scala.binary.version>${SCALA_VERSION}</scala.binary.version>#" pom.xml
+            mvn clean deploy -P nexus
+          done
 
       - uses: actions/checkout@v2
       - name: Slack Notification

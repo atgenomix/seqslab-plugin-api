@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.atgenomix.seqslab.plugins</groupId>
-    <artifactId>seqslab-operator-plugin-api</artifactId>
+    <artifactId>seqslab-operator-plugin-api_2.12</artifactId>
     <version>3.1.2</version>
     <packaging>jar</packaging>
 
