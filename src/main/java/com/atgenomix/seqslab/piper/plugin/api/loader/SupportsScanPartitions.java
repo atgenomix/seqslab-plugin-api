@@ -19,8 +19,10 @@ package com.atgenomix.seqslab.piper.plugin.api.loader;
 import com.atgenomix.seqslab.piper.tags.DeveloperApi;
 import com.atgenomix.seqslab.piper.tags.FeatureBeforeCall;
 import org.apache.spark.sql.Row;
+import org.apache.spark.sql.api.java.UDF0;
 
 import java.util.Iterator;
+
 
 /**
  * A mix-in interface for {@link Loader}. Dataset loaders can implement this interface to support
@@ -28,7 +30,7 @@ import java.util.Iterator;
  */
 @DeveloperApi
 @FeatureBeforeCall
-public interface SupportsScanPartitions extends Loader {
+public interface SupportsScanPartitions extends Loader, UDF0<Iterator<Row>>  {
 
     /**
      * Set the partition loaded by SeqsLab for applying Loader's call function.
